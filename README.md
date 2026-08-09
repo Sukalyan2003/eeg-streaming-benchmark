@@ -1,6 +1,6 @@
 # Windowed EEG Benchmark
 
-This repository accompanies the SPMB submission titled *A Correctness and Runtime Benchmark for
+This repository contains the experiments and manuscript draft titled *A Correctness and Runtime Benchmark for
 Windowed Real-Time EEG Signal Processing: Phase, Windowing, and Spectral Estimation*.
 
 It is a classical signal-processing study with no machine learning. The core question is what
@@ -23,6 +23,19 @@ The repository contains the paper, the experiments, and the poster materials:
 - Tapering twice biases relative band-power estimates; taper once.
 - The safe-window scheduler keeps the streaming path far below real time on synthetic and clinical
   EDF data.
+
+## Experiment flow
+
+```mermaid
+flowchart LR
+    Synthetic[Synthetic signals] --> Methods[Windowed DSP methods]
+    Clinical[CHB-MIT and Sleep-EDF] --> Methods
+    Methods --> Correctness[Seams, phase, timing, bandpower]
+    Methods --> Runtime[Direct per-window latency]
+    Correctness --> Findings[Versioned findings and figures]
+    Runtime --> Findings
+    Findings --> Manuscript[IEEE SPMB-format manuscript draft]
+```
 
 ## Repository contents
 
@@ -78,3 +91,7 @@ experiments.
 
 The paper draft, benchmark scripts, and poster materials are all in place. The main results are
 already summarized in `experiments/FINDINGS.md` and can be reused directly in the submission.
+
+The measured worst-case p95 filter-plus-feature latency is 6.46 ms for 8-channel CHB-MIT and 1.63 ms for 2-channel Sleep-EDF, under the stated 16.7 ms refresh budget. These are direct per-window measurements for the checked-in benchmark methods, not concurrent ingestion or production-service latency claims.
+
+The clinical EDF files are downloaded separately and are not redistributed. No open-source license has been selected; reuse rights remain reserved until the owner adds one.

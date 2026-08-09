@@ -1,0 +1,22 @@
+name: Reproducibility smoke check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  synthetic-boundary-experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned experiment dependencies
+        run: python -m pip install -r experiments/requirements.txt
+      - name: Compile experiment sources
+        run: python -m compileall -q experiments
+      - name: Run synthetic boundary experiment
+        working-directory: experiments
+        run: python run_boundary_experiment.py
