@@ -1,0 +1,11 @@
+{
+  "rule": "first missing-subject recordings plus first annotated seizure recording for fixed subjects",
+  "files": [
+    "chb08/chb08_02.edf",
+    "chb12/chb12_06.edf",
+    "chb01/chb01_03.edf",
+    "chb02/chb02_16+.edf",
+    "chb03/chb03_01.edf",
+    "chb05/chb05_06.edf"
+  ]
+}

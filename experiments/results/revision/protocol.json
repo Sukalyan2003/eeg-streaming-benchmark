@@ -1,0 +1,60 @@
+{
+  "seed": 20261003,
+  "real_intervals_s": 120,
+  "interval_centers": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "maximum_channels": 4,
+  "real_window_s": 8,
+  "real_contexts_s": [
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "taps": 202,
+  "context_sweep_rates": [
+    100,
+    200,
+    256,
+    512
+  ],
+  "context_sweep_taps": [
+    52,
+    202,
+    402
+  ],
+  "context_sweep_s": [
+    0,
+    0.125,
+    0.25,
+    0.5,
+    1,
+    2,
+    4,
+    8
+  ],
+  "synthetic_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "absolute_tolerance_uv": 0.1,
+  "normalized_tolerance": 0.01,
+  "bootstrap_samples": 10000,
+  "inference": "average channels and intervals per recording, then recordings per subject; two-sided exact sign test and subject bootstrap",
+  "selection": "all structurally valid, nonduplicate known-source local files; no outcome-based exclusion",
+  "clinical_claim": "quantitative EEG feature fidelity only; no diagnostic benefit established",
+  "revision_date": "2026-10-03"
+}

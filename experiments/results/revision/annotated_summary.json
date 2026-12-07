@@ -1,0 +1,8 @@
+{
+  "recordings": 9,
+  "annotated_events": {
+    "chbmit": 4,
+    "sleepedf": 90
+  },
+  "meaning": "Fixed QEEG feature distortion at annotated signal conditions; no seizure detector or clinical benefit claim"
+}

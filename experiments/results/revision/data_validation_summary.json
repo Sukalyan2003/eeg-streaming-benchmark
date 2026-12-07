@@ -1,0 +1,18 @@
+{
+  "candidates": 63,
+  "included": {
+    "sleepedf": 10,
+    "chbmit": 15,
+    "hmc": 9,
+    "cap": 2,
+    "bdsp": 17
+  },
+  "subjects": {
+    "chbmit": 12,
+    "sleepedf": 8,
+    "hmc": 9,
+    "cap": 2,
+    "bdsp": 15
+  },
+  "archive_sha256": "18b76fcbde6419a4757af41f680dbc206b9d6a779fbeeee01b78e6e31baa4a16"
+}

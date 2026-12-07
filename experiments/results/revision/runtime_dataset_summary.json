@@ -1,0 +1,37 @@
+[
+  {
+    "dataset": "chbmit",
+    "records": 15,
+    "median_ms": 1.949117,
+    "worst_p95_ms": 2.34935025,
+    "maximum_ms": 3.704528
+  },
+  {
+    "dataset": "sleepedf",
+    "records": 10,
+    "median_ms": 1.129489,
+    "worst_p95_ms": 1.37901165,
+    "maximum_ms": 5.64781
+  },
+  {
+    "dataset": "hmc",
+    "records": 9,
+    "median_ms": 1.9506725,
+    "worst_p95_ms": 2.09530585,
+    "maximum_ms": 7.640978
+  },
+  {
+    "dataset": "cap",
+    "records": 2,
+    "median_ms": 1.0459827499999999,
+    "worst_p95_ms": 1.28135665,
+    "maximum_ms": 1.377626
+  },
+  {
+    "dataset": "bdsp",
+    "records": 17,
+    "median_ms": 1.9618305,
+    "worst_p95_ms": 2.372500699999999,
+    "maximum_ms": 6.27844
+  }
+]

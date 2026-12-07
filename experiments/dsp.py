@@ -5,15 +5,16 @@ These are the standard operations used by clinical EEG viewers: a linear-phase F
 (designed with ``scipy.signal.firwin``, Hamming window) applied with zero-phase
 forward--backward filtering (``scipy.signal.filtfilt``), and an IIR notch
 (``scipy.signal.iirnotch``) applied the same way. The module depends only on NumPy and SciPy,
-so every experiment in this directory is reproducible without any external package.
+so these legacy primitives can run without a viewer or product dependency.
 
-Two implementation facts drive the results in this study and are not specific to any product:
+Two properties explain the legacy application-policy demonstration:
 
   1. ``scipy.signal.filtfilt`` requires the input to be longer than its default padding
      length (``3 * max(len(a), len(b))``). For an order-200 FIR in this implementation that
      padding length is 606 samples, so the shortest valid zero-phase input is 607 samples.
-     At or below the padding length, filtfilt cannot run, so a streaming filter that must
-     return *something* for a short window has to fall back to a causal filter.
+     At or below that padding length, filtfilt raises an error. This wrapper deliberately
+     chooses a causal fallback; returning an error, fetching context, or preserving
+     causal state are alternative application policies.
   2. A causal linear-phase FIR (``lfilter``) has an uncompensated group delay of
      ``(numtaps - 1) / 2`` samples; the zero-phase path has none. The two regimes therefore
      differ in event timing by hundreds of milliseconds.
@@ -37,7 +38,7 @@ def bandpass_coefficients(fs: float, lowcut: float, highcut: float,
     """FIR bandpass coefficients (Hamming-windowed firwin), cached by design parameters.
 
     Mirrors the conventional design: cutoffs are normalised to Nyquist and clipped to a valid
-    range, the order is forced odd so the tap count is even (type-I linear phase), and firwin
+    range, the order is forced odd so the tap count is even (Type II linear phase), and firwin
     builds the band-pass taps. For order 200 this yields 202 taps.
     """
     nyquist = fs / 2
@@ -54,7 +55,10 @@ def bandpass_coefficients(fs: float, lowcut: float, highcut: float,
 @lru_cache(maxsize=32)
 def notch_coefficients(fs: float, notch_freq: float,
                        quality_factor: float) -> Tuple[np.ndarray, np.ndarray]:
-    """IIR notch coefficients (``iirnotch``), cached by design parameters."""
+    """Legacy clipped IIR notch; retained only for original-result reproduction.
+
+    Revision code omits a requested notch at/above Nyquist instead of moving it.
+    """
     nyquist = fs / 2
     freq = float(np.clip(float(notch_freq) / nyquist, 0.001, 0.99))
     b, a = signal.iirnotch(freq, quality_factor)
@@ -65,7 +69,7 @@ def apply_bandpass(data, fs, lowcut, highcut, order: int = 200) -> np.ndarray:
     """Zero-phase FIR bandpass, with the causal fallback used when the window is too short.
 
     Uses ``filtfilt`` when ``len(data) > 3 * len(taps)`` (the zero-phase regime). For shorter
-    inputs ``filtfilt`` cannot run, so the signal is reflect-padded and filtered causally with
+    inputs this legacy wrapper deliberately reflect-pads and filters causally with
     ``lfilter`` (the fallback regime), which leaves an uncompensated FIR group delay.
     """
     data = np.asarray(data, dtype=np.float64)

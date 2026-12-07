@@ -1,0 +1,33 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Local configuration
+.env
+.env.*
+!.env.example
+/.agents/
+/.aws/
+/.codex/
+.DS_Store
+Thumbs.db
+
+# LaTeX build products (publication PDFs and figures are tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+/submission/build/
+
+# Raw EEG recordings
+*.[eE][dD][fF]
+/experiments/revision_data/

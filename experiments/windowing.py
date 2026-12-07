@@ -9,7 +9,8 @@ Three strategies on a 1-D signal:
                      its own.
   - filter_overlap : for each display window, filter an *extended* window that includes
                      `overlap_s` seconds of real neighboring samples on each side, then
-                     keep only the center display window (overlap-add).
+                     keep only the center display window (context-extended filtering).
+                     This legacy function name does not implement overlap-add convolution.
 
 The bandpass uses zero-phase `filtfilt`, which pads each call with an artificial odd
 reflection; at independent window seams that reflection does not match the true signal

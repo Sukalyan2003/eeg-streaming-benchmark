@@ -1,0 +1,5 @@
+fs,taps,marker_sigma_ms,analytic_delay_ms,causal_peak_shift_ms,compensated_peak_shift_ms,zero_phase_peak_shift_ms,one_second_strict_valid,legacy_policy,legacy_peak_shift_ms
+100,202,100,1004.9999999999999,1000.0,0.0,0.0,False,causal fallback,599.9999999999997
+200,202,100,502.49999999999994,504.9999999999999,0.0,0.0,False,causal fallback,504.9999999999999
+256,202,100,392.578125,390.625,0.0,0.0,False,causal fallback,-7.8125
+512,202,100,196.2890625,195.3125,0.0,0.0,False,causal fallback,-173.828125

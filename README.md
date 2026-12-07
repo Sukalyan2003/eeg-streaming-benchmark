@@ -1,97 +1,49 @@
-# Windowed EEG Benchmark
+# Windowed EEG fidelity and runtime benchmark
 
-This repository contains the experiments and manuscript draft titled *A Correctness and Runtime Benchmark for
-Windowed Real-Time EEG Signal Processing: Phase, Windowing, and Spectral Estimation*.
+**A Runtime Benchmark for Real-Time EEG Signal Processing** evaluates what happens
+when an EEG viewer filters independently requested intervals. The sample contains
+53 validated recordings from CHB-MIT, Sleep-EDF, HMC, CAP and BDSP. Repeated recordings
+are grouped by subject.
 
-It is a classical signal-processing study with no machine learning. The core question is what
-breaks when standard EEG DSP is applied window-by-window instead of to a whole recording. The key
-failure modes are silent: a zero-phase filter may stop being zero-phase on short windows, and
-spectral estimates can be biased if a window is tapered twice.
+- [Extended abstract and poster](<submission/ap016 Extended Abstract and Poster.pdf>).
+- [Full manuscript](submission/revised_paper.pdf), [LaTeX source](paper.tex) and [references](references.bib).
+- [Official-template abstract](<submission/p016 Abstract updated.pdf>) and [Word source](<submission/p016 Abstract updated.docx>).
+- [Poster](Poster/poster.pdf).
+- [Publication files](submission/README.md).
+- [Results](experiments/FINDINGS.md) and [reproduction instructions](experiments/REPRODUCING_REVISION.md).
 
-The repository contains the paper, the experiments, and the poster materials:
+## What the measurements show
 
-- [Paper](paper.tex) and [references](references.bib)
-- [Experiment scripts and figures](experiments/)
-- [Benchmark findings](experiments/FINDINGS.md)
-- [Poster plan](Poster/README.md)
+Real neighboring context reduces seam and band-power disagreement with a defined
+reference. Clearing a library's input-length rule does not ensure that error stays
+within a chosen tolerance. SciPy raises for short inputs; a causal fallback is an
+application choice. Stateful causal filtering is evaluated against a one-pass reference.
+Context extension and overlap-add convolution are separate methods.
 
-## What this work shows
+Independent analytical spectra show substantial near-band-boundary leakage. Extra
+Hann weighting is not uniformly detrimental. The estimator settings and target spectrum
+need to be explicit.
 
-- Overlap-add removes window seam artifacts with only a small latency cost.
-- `filtfilt` has a real length floor, so short windows need a deterministic safety check.
-- Causal fallback introduces measurable event-timing error when the zero-phase floor is not met.
-- Tapering twice biases relative band-power estimates; taper once.
-- The safe-window scheduler keeps the streaming path far below real time on synthetic and clinical
-  EDF data.
+The local viewer path gives 32.2 ms median and 32.4 ms p95 request-to-frame-proxy time.
+It uses HTTP loopback in headless Chromium after warm-up, with EDF reads per request.
+That is not a production-cloud or diagnostic-benefit result. Statistics use
+dataset-specific subjects; repeated records and windows are not independent patients.
 
-## Experiment flow
+## Data and provenance
 
-```mermaid
-flowchart LR
-    Synthetic[Synthetic signals] --> Methods[Windowed DSP methods]
-    Clinical[CHB-MIT and Sleep-EDF] --> Methods
-    Methods --> Correctness[Seams, phase, timing, bandpower]
-    Methods --> Runtime[Direct per-window latency]
-    Correctness --> Findings[Versioned findings and figures]
-    Runtime --> Findings
-    Findings --> Manuscript[IEEE SPMB-format manuscript draft]
-```
+`experiments/results/revision/data_manifest.json` records hashes, EDF checks, source
+levels and exclusions. Twenty-eight included files match complete published release
+hashes. Local sleep prefixes and supplied BDSP excerpts are identified separately.
+Raw EDFs and the BDSP archive are not included in the review package.
 
-## Repository contents
+Outputs outside `experiments/results/revision/` are historical measurements of an
+older configuration. The paper's current numbers come from that results folder.
 
-- `paper.tex` - paper source.
-- `references.bib` - bibliography.
-- `experiments/` - NumPy/SciPy/MNE scripts for the DSP reference implementation, safe-window
-  scheduler, EDF runtime benchmark, and figures.
-- `Poster/` - poster-focused summary that isolates the strongest filtering result.
+## Historical submitted-configuration timing
 
-## Experiments at a glance
+The following pre-existing author note describes the older configuration and its
+channel counts; it is retained for provenance, not used as a revised result:
 
-- `experiments/dsp.py` - reference FIR bandpass and notch filtering.
-- `experiments/safe_window.py` - zero-phase length-floor guardrail.
-- `experiments/windowing.py` - whole-signal, naive per-window, and overlap-add filtering.
-- `experiments/synth.py` - synthetic ground truth signals.
-- `experiments/benchmark_edf_lengths.py` - EDF-duration throughput benchmark.
-- `experiments/benchmark_latency.py` - direct per-window latency benchmark.
-- `experiments/exp_edge_policy.py` - true-boundary and interior edge policies.
+> The measured worst-case p95 filter-plus-feature latency is 6.46 ms for 8-channel CHB-MIT and 1.63 ms for 2-channel Sleep-EDF, under the stated 16.7 ms refresh budget. These are direct per-window measurements for the checked-in benchmark methods, not concurrent ingestion or production-service latency claims.
 
-## Data
-
-The benchmark uses synthetic EEG plus two open clinical datasets for external validity:
-
-- PhysioNet CHB-MIT EEG, 256 Hz
-- Sleep-EDF Expanded, 100 Hz
-
-The EDF files are downloaded at run time and are not committed to the repository.
-
-## Reproducing the results
-
-The findings are documented in [experiments/FINDINGS.md](experiments/FINDINGS.md). The exact
-package versions are pinned in `experiments/requirements.txt`.
-
-Typical entry points:
-
-```bash
-cd experiments
-python3 run_boundary_experiment.py
-python3 exp_filter_fidelity.py
-python3 exp_regime.py
-python3 exp_bandpower_equiv.py
-python3 exp_multisubject.py
-python3 exp_sleepedf.py
-python3 benchmark_edf_lengths.py
-python3 benchmark_latency.py
-python3 exp_edge_policy.py
-```
-
-If `mne` fails to import because of `numba`, set `NUMBA_DISABLE_JIT=1` before running the
-experiments.
-
-## Status
-
-The paper draft, benchmark scripts, and poster materials are all in place. The main results are
-already summarized in `experiments/FINDINGS.md` and can be reused directly in the submission.
-
-The measured worst-case p95 filter-plus-feature latency is 6.46 ms for 8-channel CHB-MIT and 1.63 ms for 2-channel Sleep-EDF, under the stated 16.7 ms refresh budget. These are direct per-window measurements for the checked-in benchmark methods, not concurrent ingestion or production-service latency claims.
-
-The clinical EDF files are downloaded separately and are not redistributed. No open-source license has been selected; reuse rights remain reserved until the owner adds one.
+The clinical EDF files are downloaded separately and are not redistributed. This project is source-available for inspection but is not open source. See [LICENSE](LICENSE); all rights are reserved.

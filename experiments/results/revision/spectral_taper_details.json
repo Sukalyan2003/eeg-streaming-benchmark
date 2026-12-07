@@ -1,0 +1,9 @@
+{
+  "n_samples": 2000,
+  "fs": 200,
+  "bandwidth_hz": 2,
+  "time_half_bandwidth": 10,
+  "candidate_tapers": 20,
+  "low_bias_eigenvalue_threshold": 0.9,
+  "retained_tapers": 19
+}

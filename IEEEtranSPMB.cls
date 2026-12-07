@@ -1085,7 +1085,7 @@
 % For The Journal of Lightwave Technology (JLT) and The Journal
 % on Selected Areas in Communications (JSAC), they tend to use
 % an indention equal to \parindent. For Transactions on Communications
-% they tend to indent ITEMIZED lists a little more--- 1.3\parindent.
+% they tend to indent ITEMIZED lists a little more: 1.3\parindent.
 % We'll provide both values here for you so that you can choose 
 % which one you like in your document using a command such as:
 % setlength{\IEEEilabelindent}{\IEEEilabelindentB}
@@ -3738,7 +3738,7 @@ between column types.}%
 % so that spacing is more tightly controlled.
 \def\abstract{\normalfont
     \if@twocolumn
-      \par\@IEEEabskeysecsize\bfseries\leavevmode\kern-1pt\textit{\abstractname}--- \relax
+      \par\@IEEEabskeysecsize\bfseries\leavevmode\kern-1pt\textit{\abstractname}: \relax
     \else
       \begin{center}\vspace{-1.78ex}\@IEEEabskeysecsize\textbf{\abstractname}\end{center}\quotation\@IEEEabskeysecsize
     \fi\@IEEEgobbleleadPARNLSP}
@@ -3749,7 +3749,7 @@ between column types.}%
 
 \def\IEEEkeywords{\normalfont
     \if@twocolumn
-      \@IEEEabskeysecsize\bfseries\leavevmode\kern-1pt\textit{\IEEEkeywordsname}---\relax
+      \@IEEEabskeysecsize\bfseries\leavevmode\kern-1pt\textit{\IEEEkeywordsname}:\relax
     \else
       \begin{center}\@IEEEabskeysecsize\textbf{\IEEEkeywordsname}\end{center}\quotation\@IEEEabskeysecsize
     \fi\itshape\hspace{0.5ex}\@IEEEgobbleleadPARNLSP}
@@ -3771,14 +3771,14 @@ between column types.}%
   \else% compsoc not conference
 \def\abstract{\normalfont\@IEEEtweakunitybaselinestretch{1.15}\sffamily
     \if@twocolumn
-      \@IEEEabskeysecsize\noindent\textbf{\abstractname}---\relax
+      \@IEEEabskeysecsize\noindent\textbf{\abstractname}:\relax
     \else
       \begin{center}\vspace{-1.78ex}\@IEEEabskeysecsize\textbf{\abstractname}\end{center}\quotation\@IEEEabskeysecsize%
     \fi\@IEEEgobbleleadPARNLSP}
 \def\IEEEkeywords{\normalfont\@IEEEtweakunitybaselinestretch{1.15}\sffamily
     \if@twocolumn
       \@IEEEabskeysecsize\vskip 0.5\baselineskip plus 0.25\baselineskip minus 0.25\baselineskip\noindent
-      \textbf{\IEEEkeywordsname}---\relax
+      \textbf{\IEEEkeywordsname}:\relax
     \else
       \begin{center}\@IEEEabskeysecsize\textbf{\IEEEkeywordsname}\end{center}\quotation\@IEEEabskeysecsize%
     \fi\@IEEEgobbleleadPARNLSP}

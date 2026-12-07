@@ -1,0 +1,403 @@
+\begin{document}
+\input{experiments/results/revision/paper_numbers.tex}
+\raggedbottom
+\IEEEaftertitletext{}
+\maketitle
+\begin{abstract}
+Independently requested EEG display windows introduce artificial boundaries that can
+alter filtered traces and quantitative features. We evaluate signal fidelity and
+execution cost with nonstationary synthetic signals and \RecordingCount{} validated
+recordings from five datasets at 100, 256, and 512\,Hz. The benchmark separates a
+library input-length precondition, a deliberately chosen causal fallback, and an
+empirical signal-error tolerance. Neighboring real context reduces seam error and
+relative-band-power distortion; recording-level results are aggregated by subject,
+with paired uncertainty estimates and multiplicity-adjusted tests. Stateful causal
+filtering is evaluated against its one-pass reference, while an overlap-add FIR
+baseline and MNE-Python's coefficient-controlled API are evaluated against the
+two-pass zero-phase reference. Independent spectral ground truth shows that
+near-boundary leakage can dominate band-power error and that additional tapering
+is not uniformly detrimental. Repeated DSP measurements are complemented by a
+loopback EDF-to-browser reference path, whose median response-to-frame time is
+\ViewerMedian{}\,ms. This engineering benchmark provides reproducible comparisons
+and explicit boundary policies; it does not establish deployed-cloud performance
+or improved diagnostic accuracy.
+\end{abstract}
+\begin{IEEEkeywords}
+EEG, windowed filtering, signal fidelity, boundary effects, quantitative EEG,
+runtime benchmark, reproducibility.
+\end{IEEEkeywords}
+\IEEEpeerreviewmaketitle
+\thispagestyle{firststyle}
+
+\section{Introduction}
+Networked EEG viewers support review of long recordings through independently
+requested intervals rather than requiring a complete study to be loaded at once
+\cite{weiler2023robin,currey2023epviz}. Each request can create an artificial beginning
+and end for filtering. The important question is how closely the returned trace and
+features reproduce a defined complete-interval reference, and what that fidelity costs.
+
+This problem differs from a strictly causal acquisition stream. A recorded-data viewer
+can fetch later samples; an online system cannot access samples that have not arrived.
+Forward--backward filtering therefore carries a lookahead requirement, even when its
+execution is fast. Runtime, acquisition delay, and timestamp alignment are separate
+properties. The benchmark was motivated by Avinya NeuroTech's EEG viewer development,
+but uses an independent reference implementation and does not measure its production
+application.
+
+The evaluated application policy uses an uncompensated causal fallback for short
+inputs; SciPy itself raises a length error. We compare alternative policies and
+distinguish clearing a padding requirement from meeting an error tolerance.
+Our contributions are a validated multi-dataset
+evaluation; independent ground-truth and processing-policy comparisons; and separate
+measurements of DSP execution and a reference request-to-browser path. The methods are
+established DSP techniques; the contribution is their controlled evaluation under
+windowed access.
+
+\section{Related Work}
+Online EEG processing predates browser-based viewing. BCILAB provides an online/offline
+BCI development framework \cite{kothe2013bcilab}; Wyrm describes online processing with
+ring and block buffers, filtering, and real-time experiments \cite{venthur2015wyrm}.
+Such architectures preserve state across contiguous blocks and can support adaptive
+processing. Recursive spectral estimators similarly update a running estimate rather
+than reinitializing at each request. These designs have different access and temporal
+semantics from stateless random-access filtering. We do not claim that context fetching
+replaces online frameworks, adaptive filtering, or recursive estimation.
+
+Filter phase and transient artifacts in electrophysiology are well documented
+\cite{widmann2015,decheveigne2019}. Overlap-save and overlap-add are standard block
+convolution methods \cite{oppenheim2009,proakis2007}. Filtering real neighboring samples
+and cropping the center is called \emph{context-extended filtering} here; it is not
+overlap-add. We implement a separate, equivalent FIR overlap-add baseline.
+Welch \cite{welch1967} and multitaper \cite{thomson1982} intentionally use different
+taper structures. Their fidelity must be assessed against a stated target spectrum,
+not inferred from agreement with a preferred estimator. MNE-Python
+\cite{gramfort2013} supplies an independently configured API comparison, although its
+explicit-coefficient path shares underlying SciPy primitives \cite{virtanen2020}.
+
+\section{Methods}
+\subsection*{Data validation and sampling}
+We use CHB-MIT \cite{guttag2010chbmit,shoeb2009}, Sleep-EDF
+\cite{sleepedfx2013,kemp2000sleepedf}, HMC sleep recordings \cite{hmc2021}, CAP sleep
+recordings \cite{cap2012}, and locally supplied BDSP Neurotech excerpts
+\cite{morgan2026neurotech}. Table~\ref{tab:data} reports the actual sample. Each EDF is
+checked for positive record dimensions, exact payload size, physical calibration,
+recognized EEG channels, consistent native sampling rates, finite signals and usable
+signal variance. BDSP files additionally undergo JSON/channel-table consistency checks
+and full-duration signal reads of up to eight selected EEG channels. Three empty/invalid BDSP entries are excluded.
+Unrelated files with uncertain provenance are not used. CHB-MIT dummy channels are
+ignored, including five zero-range dummy channels in one valid recording.
+
+\begin{table}[t]
+\caption{Validated evaluation sample. Prefixes and excerpts are identified separately
+from files matching a complete published release hash.\label{tab:data}}
+\centering\footnotesize
+\input{experiments/results/revision/data_table.tex}
+\end{table}
+
+Twenty-eight recordings match complete published SHA256 checksums. CHB-MIT sampling
+includes the first available recording of cases 08 and 12 and the first
+seizure-containing recording of fixed cases 01, 02, 03 and 05. These selections use
+the published inventory and annotations, not measured fidelity. Historical selection
+timing for the initial convenience inventory cannot be reconstructed.
+Additional sleep files include local prefixes, explicitly labeled in the manifest.
+Prefixes of an already included recording are excluded to prevent duplicate counting.
+BDSP archive hashes and sidecars establish the supplied excerpt inventory; authenticated
+upstream hashes and original excerpt-selection history are unavailable.
+
+For recordings at least 360\,s long, three 120\,s intervals begin at 10\%, 50\%, and 90\%
+of the available start range. Shorter records contribute one centered interval of up to
+120\,s. We retain up to four recognized EEG channels, without resampling. Complete
+analysis intervals are the reference for interior experiments; first/last-record tests
+use actual record boundaries. These convenience samples do not establish population
+representativeness. Exact filenames, hashes, exclusions, intervals and channel choices
+are retained in machine-readable outputs.
+
+\subsection*{Filtering policies and references}
+The reference chain uses a 202-coefficient Hamming FIR bandpass, 0.5--30\,Hz, followed
+by a zero-phase mains notch where the mains frequency is below Nyquist. The notch has
+$Q=30$ at 50\,Hz or $Q=40$ at 60\,Hz. No 50\,Hz notch is applied to 100\,Hz data;
+moving the notch below Nyquist would change the requested filter. The even-length
+symmetric FIR is Type II. SciPy 1.17.0 \texttt{filtfilt} uses odd extension and a
+configured pad length $3T$; a strict call requires
+\begin{equation}
+n_c+2n_o \geq 3T+1,
+\label{eq:validity}
+\end{equation}
+where $n_c$ and $n_o$ are integer center and per-side context sample counts
+\cite{scipyfiltfilt117}. For $T=202$, the minimum input is 607 samples. SciPy raises an
+error below this requirement; the evaluated fallback policy intentionally replaces that
+error condition with one-pass filtering. Strict zero-phase calls preserve the error.
+
+A valid call does not imply fidelity. We separately require center RMSE at most
+0.1\,$\mu$V and normalized RMSE at most 1\% in the synthetic context study. These are
+engineering targets, not clinically validated thresholds. We test 52, 202 and 402
+coefficients at 100, 200, 256 and 512\,Hz, twelve seeds, a fixed context grid from
+0 to 8\,s, and each exact implementation minimum. Signals contain varying-amplitude
+oscillations, a smooth step, Gaussian burst, noise, and mains interference when below
+Nyquist. The smallest \emph{tested} passing context is reported; this is not a proof of
+a global minimum or a guarantee for arbitrary EEG.
+
+Stateful causal filtering is compared with one-pass whole-interval filtering using
+identical coefficients. Delay compensation aligns the causal FIR's
+$(T-1)/(2f_s)$ delay by interpolation, with unavailable tail samples excluded. Its
+one-pass magnitude remains different from the squared magnitude of two-pass filtering.
+The zero-phase FIR-only overlap-add baseline convolves the signal with
+$h * h^{\mathrm{rev}}$, using the same record-edge extension as the reference.
+MNE's explicit $b/a$ coefficient interface is configured with the same coefficients,
+padding and zero-phase settings. These controlled comparisons isolate processing
+semantics; they are not a ranking of complete BCI systems or commercial EEG products.
+
+\subsection*{Signal and quantitative feature outcomes}
+Interior fidelity uses 8\,s windows, with 0.5, 1, 2 or 4\,s real context on each side;
+8\,s independently filtered windows are valid at every included sampling rate.
+Seam RMSE is measured within $\pm$50\,ms of internal boundaries, excluding boundaries
+within 4\,s of the analysis-interval edges. Features use 2\,s epochs centered on seams:
+relative delta (0.5--4), theta (4--8), alpha (8--13), and beta (13--30\,Hz) power.
+Welch uses a Hann window, 50\% overlap, constant detrending, density scaling, and an
+FFT length equal to its segment length. Exact band endpoints are interpolated before
+trapezoidal integration, preventing gaps between adjacent bands. Feature distortion is
+the largest absolute per-band difference in percentage points (pp), averaged over seams.
+
+An additional fixed-feature evaluation uses annotated seizure onsets and the first
+three complete 30\,s epochs per available Sleep-EDF scoring state. Seizure times select
+signal conditions; they are not assumed to locate waveform peaks exactly. A 2\,s center
+is compared with a 20\,s reference interval. Invalid short zero-phase calls are recorded
+as errors rather than converted to a different filter. This evaluates quantitative EEG
+feature fidelity, not seizure detection accuracy or sleep-stage classification.
+
+For actual recording boundaries, we compare even-reflected continuation with fetching
+available one-sided real context and preserving the reference's odd-extension
+convention. Both policies use the same 12\,s real interior interval; 4\,s reflection
+is added only outside the actual record edge. Error is located in 250\,ms bins
+up to 4\,s from both boundaries.
+Agreement with a convention-based reference does not reveal the unknown physiological
+continuation outside a record. Applications should mark extrapolated edge regions and
+suppress or qualify features that fail their stated fidelity checks.
+
+\subsection*{Independent spectral ground truth}
+Four stationary components at 2, 6, 10 and 20\,Hz have amplitudes 10, 6, 16 and
+4\,$\mu$V; their analytical powers are $A^2/2$. Additional cases add a
+12\,$\mu$V tone at 7.9 or 8.1\,Hz, on either side of the theta/alpha boundary.
+Twelve randomized phase configurations are tested in 10\,s windows at 200\,Hz.
+Welch uses 400-sample Hann segments, 200-sample overlap, 400-point FFT, constant
+detrending, density scaling and mean aggregation. MNE-Welch is configured identically.
+Multitaper uses 2\,Hz bandwidth, nonadaptive weighting, 19 low-bias DPSS tapers
+(eigenvalue $>0.9$ from 20 candidates; time--half-bandwidth product 10),
+full normalization, DC removal and one worker. Every estimate, including pre-Hann
+variants, is compared with the same analytical target.
+
+\subsection*{Inference and timing}
+Channels and intervals are averaged within recordings; repeated recordings are then
+averaged within subjects. We report paired subject mean reductions, 10,000-resample
+subject bootstrap intervals and two-sided exact sign tests. Holm correction covers all
+20 dataset-by-context comparisons for each outcome family. Analyses are exploratory;
+the two-subject CAP sample is descriptive. A sensitivity analysis retains only files
+matching complete published release hashes.
+
+Runtime uses Python 3.12, NumPy 2.4.1, SciPy 1.17.0 and MNE 1.11.0 on an Intel
+Core i5-12400F under WSL2, with BLAS/OpenMP thread limits set to one.
+Five untimed warm-up calls precede three repetitions of 30 requests per recording.
+\texttt{perf\_counter\_ns} separately measures filtering/cropping and feature computation;
+allocation is included, but EDF reads and interpreter startup are outside DSP timing.
+Channel/coefficient sweeps use independently generated channels, not repeated EEG
+traces. Raw request times, per-recording median/p95/maximum and timing boundaries are
+retained. These are warm repeated-request measurements, not cold-start or concurrent-load
+guarantees.
+
+A reference HTTP viewer reads EDF data per request, filters four channels, calculates
+features, encodes JSON and draws canvas traces in headless Chromium. Sixty sequential
+requests follow five warm-ups. Client time ends after two animation-frame callbacks
+following drawing, a frame-progress proxy rather than physical-display latency. EDF
+access, DSP, JSON, transfer/decoding and canvas/frame waiting are reported separately.
+Transport is loopback; no deployed cloud, remote network or production viewer is measured.
+
+\section{Results}
+\subsection*{Call validity and measured fidelity differ}
+Figure~\ref{fig:context} shows the measured context requirements. With 202 coefficients
+at 512\,Hz, the minimum valid per-side context is 0.09375\,s, but worst center error
+across twelve seeds is 0.199\,$\mu$V, above the 0.1\,$\mu$V target. The smallest tested
+passing context is 0.25\,s. With 52 coefficients at 200\,Hz, a 1\,s input is already
+valid, yet zero context gives 0.997\,$\mu$V worst error; 0.125\,s passes. Conversely,
+the implementation minimum already satisfies both targets in several other tested
+configurations. Equation~\ref{eq:validity} is therefore a call precondition, not a
+universal transient-discard criterion.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_context_requirements.pdf}
+\caption{Top: worst center RMSE over twelve nonstationary synthetic cases, with
+202 coefficients; dotted line marks 0.1\,$\mu$V. Exact zeros are omitted from the log
+axis. Bottom: call-minimum (dashed) and smallest tested context meeting both fidelity
+targets (solid).\label{fig:context}}
+\end{figure}
+
+\subsection*{Real context reduces seam and feature distortion}
+Table~\ref{tab:fidelity} reports the 2\,s context example, alongside absolute baseline
+error, paired reduction uncertainty and adjusted tests. All contexts are retained in
+the supplementary CSVs; the 2\,s example is not a preregistered primary outcome.
+Figure~\ref{fig:pairs} shows each subject's paired change. Residual errors below
+$10^{-3}\,\mu$V are reported as such rather than interpreted as clinically meaningful
+precision. Quantitative feature distortion also falls, but the outcome is agreement
+with the defined reference, not improved diagnosis. Results remain consistent in the
+complete-release-file sensitivity analysis.
+
+\begin{table}[t]\caption{Subject-level seam and feature fidelity, 2\,s context.
+CI refers to the paired mean reduction; pp denotes percentage points.
+Holm adjustment covers all tested datasets and contexts.\label{tab:fidelity}}
+\centering\scriptsize\input{experiments/results/revision/fidelity_table.tex}
+\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_subject_pairs.pdf}
+\caption{Each line joins one subject's mean independently filtered seam error with
+the corresponding context-extended result. Channels, intervals and repeated recordings
+are aggregated within subject.\label{fig:pairs}}
+\end{figure*}
+
+The annotated evaluation includes \SeizureEventCount{} seizure onsets and
+\SleepEpochCount{} scored sleep epochs. It extends the signal conditions beyond the
+Gaussian timing marker. A short call that fails the length rule remains visibly invalid;
+valid context results are evaluated for feature agreement. No annotated-event detector
+or clinician interpretation experiment was performed.
+
+\subsection*{Alternative policies and actual boundaries}
+Stateful blocks reproduce one-pass whole-interval causal filtering to
+\StateMaximum{}\,$\mu$V maximum absolute discrepancy; the equivalent FIR overlap-add
+path reproduces the two-pass reference to \OAMaximum{}\,$\mu$V. MNE's
+coefficient-controlled API agrees to \MNEMaximum{}\,$\mu$V. These numerical comparisons
+verify reference equivalence. Delay compensation preserves the single-pass magnitude;
+remaining differences from two-pass filtering are not solely timestamp shifts.
+Stateful processing suits contiguous acquisition; context extension suits random access;
+delay compensation needs appropriate timestamp and lookahead semantics. Insufficient
+data can instead produce a visible error.
+
+For an isolated 100\,ms-width Gaussian marker, carried-state peak shifts agree with
+the known FIR delay to within one native sample at all four tested rates; aligned
+and two-pass peaks have zero sampled shift. This timing-marker result does not
+establish alignment accuracy for arbitrary clinical events.
+
+Figure~\ref{fig:edges} locates boundary error at both actual recording ends. Fetching
+more one-sided context while retaining the reference boundary convention reduces error
+without inventing real samples outside the file. Even-reflection extrapolation can
+change the retained trace. An edge status therefore needs an operational consequence:
+show the applied policy and qualify edge-region features. Reflecting enough samples
+to make a function run does not establish physiological fidelity.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_record_edge_decay.pdf}
+\caption{CHB-MIT record-edge error versus distance from the true start/end: median
+over channel/record bins, a descriptive summary. Reference agreement depends on the
+extension convention; values below $10^{-10}\,\mu$V are plotted at a display
+floor.\label{fig:edges}}
+\end{figure}
+
+\subsection*{Spectral leakage limits broad taper prescriptions}
+Figure~\ref{fig:spectral} compares every estimator against analytical band power.
+For interior tones, matched SciPy/MNE Welch estimates agree and have negligible bias;
+plain multitaper's maximum bias is about 0.04\,pp. With a tone 0.1\,Hz from the
+theta/alpha boundary, the largest per-band error is approximately 10.5\,pp for Welch
+and 11.9\,pp for multitaper. Pre-Hann weighting is not uniformly worse and can reduce
+error in a tested interior-tone case. Near-boundary leakage dominates these examples.
+Estimator settings, spectral resolution, normalization, band
+integration and the target spectrum must be specified.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_spectral_truth.pdf}
+\caption{Absolute error against analytical band powers. Mean is over four bands and
+twelve phase configurations. Extra Hann weighting is not uniformly detrimental;
+near-boundary leakage is substantial in both estimator families.\label{fig:spectral}}
+\end{figure}
+
+The notch is assessed separately from the low-pass response. Its theoretical two-pass
+response is evaluated using \texttt{freqz}; the reporting floor is $-120$\,dB, imposed
+by clipping amplitude to $10^{-6}$ before conversion. Floor values are not measured
+attenuation precision or evidence that the notch alone produced the chain's stopband.
+
+\subsection*{DSP cost and reference viewer response}
+Table~\ref{tab:runtime} summarizes the repeated warm DSP requests. The separate
+coefficient/channel sweep and framework timings are retained in the results package;
+the causal one-pass baseline is labeled separately from equivalent zero-phase paths.
+No browser-refresh guarantee is inferred from these local execution times.
+
+\begin{table}[t]\caption{DSP latency: median of recording medians, worst recording
+p95 and maximum request. Actual channel counts are reported in raw outputs.
+EDF access and rendering are excluded here.\label{tab:runtime}}
+\centering\footnotesize\input{experiments/results/revision/runtime_table.tex}
+\end{table}
+
+Figure~\ref{fig:runtime} shows the request-time distribution and channel/coefficient
+sweep. Figure~\ref{fig:schematic} distinguishes viewport and record boundaries and
+the two timing regions.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_runtime_distribution.pdf}
+\caption{Top: repeated warm filter-plus-feature requests. Bottom: filtering-only
+channel/coefficient sweep on independent synthetic signals. EDF reads are excluded.
+\label{fig:runtime}}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_boundaries_and_timing.pdf}
+\caption{Viewport boundaries inside a record have real neighboring samples.
+DSP timing covers filtering/cropping and features; the separate client timer
+covers the local request-to-frame proxy.\label{fig:schematic}}
+\end{figure}
+
+The loopback viewer's median client response-to-frame proxy is \ViewerMedian{}\,ms
+(p95 \ViewerPercentile{}\,ms), while median filtering is \ViewerFilter{}\,ms and EDF access
+is \ViewerLoad{}\,ms. This measured path illustrates why low DSP cost does not imply
+one-frame application response. Headless frame callbacks, warm OS caches, local
+transport and sequential requests limit transfer to a deployed system; these values
+are not a cloud-service latency benchmark.
+
+\section{Discussion and Limitations}
+The practical rule is to define the reference and error tolerance, verify call validity,
+and then measure the necessary real context. Safe operation also requires explicit
+record-edge policy, phase semantics and spectral-estimator settings. An uncompensated
+causal fallback changes the processing contract. Comparisons must distinguish causal
+and noncausal references. A zero-phase recorded-data viewer requires future samples.
+
+The sample is a bounded convenience inventory. Only up to four channels and three
+intervals per longer recording are used for fidelity; BDSP excerpt selection is
+unknown, and local sleep prefixes lack complete-release hashes. The canonical-file
+sensitivity analysis addresses provenance sensitivity without claiming the inventory
+is random or exhaustive. CAP has only two subjects. Exact sign tests assess direction
+consistency, while effect sizes and bootstrap intervals describe this sample's
+uncertainty; neither proves clinical importance. The spectral ground-truth arm is
+stationary by construction, while the filtering arm explicitly includes nonstationary
+synthetic and real signals.
+
+Potential consequences include disagreement in displayed-event/annotation alignment
+under uncompensated causal policies and changes to quantitative features around seams.
+Feature changes are measured in both seam-centered and annotated signal conditions, but do not
+demonstrate seizure-detection improvement, reader agreement or diagnostic safety.
+BCILAB and commercial systems were not executed; MNE's controlled API and standard
+block methods provide a bounded implementation comparison. Timing covers one machine,
+warm requests and a local reference viewer, without concurrency or remote-network load.
+
+\balance
+\section{Conclusion}
+The benchmark distinguishes library validity, processing-policy semantics and
+measured signal fidelity. Real neighboring context reduces seam and quantitative EEG
+feature errors across the evaluated sample; consistent boundary conventions and
+appropriate reference comparisons are essential. Independent spectral truth shows
+substantial near-boundary leakage and case-dependent effects of additional tapering.
+Measured request-path latency complements local DSP timing. These reproducible
+engineering results support implementation checks without establishing clinical
+benefit or universal real-time guarantees.
+
+\section*{Acknowledgment and Reproducibility}
+This research was funded by Avinya NeuroTech Pvt Ltd, India. Affiliated authors
+contribute to its EEG software development. Claude and OpenAI Codex assisted manuscript
+drafting, experiment scripts and formatting; OpenAI Codex also assisted
+methodology, tests, analysis and document preparation. Quantitative results were
+obtained by executing the documented experiments. Authors retain responsibility for
+verification and interpretation. Code, protocol, manifests and results are available at
+\url{https://github.com/Sukalyan2003/eeg-streaming-benchmark}.
+Raw EDFs are not redistributed, and BDSP access remains
+subject to its credentialed-data terms.
+
+\setlength{\bibsep}{4pt plus 0ex}
+\footnotesize
+\bibliographystyle{IEEEbibSPMB}
+\bibliography{IEEEabrv,references}
+\label{LastPage}
+\end{document}

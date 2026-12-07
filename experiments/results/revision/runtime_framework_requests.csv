@@ -1,0 +1,401 @@
+method,request,channels,fs,input_samples,total_ms,semantics
+scipy_two_pass,0,4,256,1280,0.875795,two-pass zero-phase
+scipy_two_pass,1,4,256,1280,0.873751,two-pass zero-phase
+scipy_two_pass,2,4,256,1280,0.91364,two-pass zero-phase
+scipy_two_pass,3,4,256,1280,0.946134,two-pass zero-phase
+scipy_two_pass,4,4,256,1280,0.924342,two-pass zero-phase
+scipy_two_pass,5,4,256,1280,0.876768,two-pass zero-phase
+scipy_two_pass,6,4,256,1280,0.911889,two-pass zero-phase
+scipy_two_pass,7,4,256,1280,0.904398,two-pass zero-phase
+scipy_two_pass,8,4,256,1280,0.881243,two-pass zero-phase
+scipy_two_pass,9,4,256,1280,0.891944,two-pass zero-phase
+scipy_two_pass,10,4,256,1280,0.894766,two-pass zero-phase
+scipy_two_pass,11,4,256,1280,0.898852,two-pass zero-phase
+scipy_two_pass,12,4,256,1280,0.897295,two-pass zero-phase
+scipy_two_pass,13,4,256,1280,0.872486,two-pass zero-phase
+scipy_two_pass,14,4,256,1280,0.86986,two-pass zero-phase
+scipy_two_pass,15,4,256,1280,0.923369,two-pass zero-phase
+scipy_two_pass,16,4,256,1280,0.869179,two-pass zero-phase
+scipy_two_pass,17,4,256,1280,0.881632,two-pass zero-phase
+scipy_two_pass,18,4,256,1280,0.912667,two-pass zero-phase
+scipy_two_pass,19,4,256,1280,0.8971,two-pass zero-phase
+scipy_two_pass,20,4,256,1280,0.939032,two-pass zero-phase
+scipy_two_pass,21,4,256,1280,0.884064,two-pass zero-phase
+scipy_two_pass,22,4,256,1280,0.877741,two-pass zero-phase
+scipy_two_pass,23,4,256,1280,0.896906,two-pass zero-phase
+scipy_two_pass,24,4,256,1280,0.899533,two-pass zero-phase
+scipy_two_pass,25,4,256,1280,0.86879,two-pass zero-phase
+scipy_two_pass,26,4,256,1280,0.921714,two-pass zero-phase
+scipy_two_pass,27,4,256,1280,0.880367,two-pass zero-phase
+scipy_two_pass,28,4,256,1280,0.90537,two-pass zero-phase
+scipy_two_pass,29,4,256,1280,0.91471,two-pass zero-phase
+scipy_two_pass,30,4,256,1280,0.867914,two-pass zero-phase
+scipy_two_pass,31,4,256,1280,0.917143,two-pass zero-phase
+scipy_two_pass,32,4,256,1280,0.868012,two-pass zero-phase
+scipy_two_pass,33,4,256,1280,0.900603,two-pass zero-phase
+scipy_two_pass,34,4,256,1280,0.879783,two-pass zero-phase
+scipy_two_pass,35,4,256,1280,0.889318,two-pass zero-phase
+scipy_two_pass,36,4,256,1280,0.854488,two-pass zero-phase
+scipy_two_pass,37,4,256,1280,0.92979,two-pass zero-phase
+scipy_two_pass,38,4,256,1280,0.885912,two-pass zero-phase
+scipy_two_pass,39,4,256,1280,0.869666,two-pass zero-phase
+scipy_two_pass,40,4,256,1280,0.934654,two-pass zero-phase
+scipy_two_pass,41,4,256,1280,0.878519,two-pass zero-phase
+scipy_two_pass,42,4,256,1280,0.914029,two-pass zero-phase
+scipy_two_pass,43,4,256,1280,0.858963,two-pass zero-phase
+scipy_two_pass,44,4,256,1280,0.862563,two-pass zero-phase
+scipy_two_pass,45,4,256,1280,0.876864,two-pass zero-phase
+scipy_two_pass,46,4,256,1280,0.901771,two-pass zero-phase
+scipy_two_pass,47,4,256,1280,0.86091,two-pass zero-phase
+scipy_two_pass,48,4,256,1280,0.888442,two-pass zero-phase
+scipy_two_pass,49,4,256,1280,1.009664,two-pass zero-phase
+scipy_two_pass,50,4,256,1280,0.950707,two-pass zero-phase
+scipy_two_pass,51,4,256,1280,1.016475,two-pass zero-phase
+scipy_two_pass,52,4,256,1280,0.887761,two-pass zero-phase
+scipy_two_pass,53,4,256,1280,0.922591,two-pass zero-phase
+scipy_two_pass,54,4,256,1280,1.032332,two-pass zero-phase
+scipy_two_pass,55,4,256,1280,0.98398,two-pass zero-phase
+scipy_two_pass,56,4,256,1280,0.940297,two-pass zero-phase
+scipy_two_pass,57,4,256,1280,0.968997,two-pass zero-phase
+scipy_two_pass,58,4,256,1280,1.025619,two-pass zero-phase
+scipy_two_pass,59,4,256,1280,0.966954,two-pass zero-phase
+scipy_two_pass,60,4,256,1280,0.871222,two-pass zero-phase
+scipy_two_pass,61,4,256,1280,0.942729,two-pass zero-phase
+scipy_two_pass,62,4,256,1280,0.967635,two-pass zero-phase
+scipy_two_pass,63,4,256,1280,0.946913,two-pass zero-phase
+scipy_two_pass,64,4,256,1280,0.988942,two-pass zero-phase
+scipy_two_pass,65,4,256,1280,0.901771,two-pass zero-phase
+scipy_two_pass,66,4,256,1280,1.124951,two-pass zero-phase
+scipy_two_pass,67,4,256,1280,1.028052,two-pass zero-phase
+scipy_two_pass,68,4,256,1280,0.942145,two-pass zero-phase
+scipy_two_pass,69,4,256,1280,0.96423,two-pass zero-phase
+scipy_two_pass,70,4,256,1280,0.883481,two-pass zero-phase
+scipy_two_pass,71,4,256,1280,0.987677,two-pass zero-phase
+scipy_two_pass,72,4,256,1280,0.972597,two-pass zero-phase
+scipy_two_pass,73,4,256,1280,1.049455,two-pass zero-phase
+scipy_two_pass,74,4,256,1280,0.931346,two-pass zero-phase
+scipy_two_pass,75,4,256,1280,0.926871,two-pass zero-phase
+scipy_two_pass,76,4,256,1280,0.86305,two-pass zero-phase
+scipy_two_pass,77,4,256,1280,0.884064,two-pass zero-phase
+scipy_two_pass,78,4,256,1280,0.891458,two-pass zero-phase
+scipy_two_pass,79,4,256,1280,0.94487,two-pass zero-phase
+scipy_two_pass,80,4,256,1280,0.882896,two-pass zero-phase
+scipy_two_pass,81,4,256,1280,0.925898,two-pass zero-phase
+scipy_two_pass,82,4,256,1280,0.91111,two-pass zero-phase
+scipy_two_pass,83,4,256,1280,1.124854,two-pass zero-phase
+scipy_two_pass,84,4,256,1280,0.92298,two-pass zero-phase
+scipy_two_pass,85,4,256,1280,0.880951,two-pass zero-phase
+scipy_two_pass,86,4,256,1280,0.884356,two-pass zero-phase
+scipy_two_pass,87,4,256,1280,0.908289,two-pass zero-phase
+scipy_two_pass,88,4,256,1280,1.040796,two-pass zero-phase
+scipy_two_pass,89,4,256,1280,1.069302,two-pass zero-phase
+scipy_two_pass,90,4,256,1280,0.937865,two-pass zero-phase
+scipy_two_pass,91,4,256,1280,0.893404,two-pass zero-phase
+scipy_two_pass,92,4,256,1280,0.936017,two-pass zero-phase
+scipy_two_pass,93,4,256,1280,0.903327,two-pass zero-phase
+scipy_two_pass,94,4,256,1280,0.898074,two-pass zero-phase
+scipy_two_pass,95,4,256,1280,0.858867,two-pass zero-phase
+scipy_two_pass,96,4,256,1280,0.881146,two-pass zero-phase
+scipy_two_pass,97,4,256,1280,0.946815,two-pass zero-phase
+scipy_two_pass,98,4,256,1280,0.893307,two-pass zero-phase
+scipy_two_pass,99,4,256,1280,0.906732,two-pass zero-phase
+mne_explicit_coefficients,0,4,256,1280,34.242181,two-pass zero-phase
+mne_explicit_coefficients,1,4,256,1280,35.356334,two-pass zero-phase
+mne_explicit_coefficients,2,4,256,1280,35.95651,two-pass zero-phase
+mne_explicit_coefficients,3,4,256,1280,34.70372,two-pass zero-phase
+mne_explicit_coefficients,4,4,256,1280,34.951223,two-pass zero-phase
+mne_explicit_coefficients,5,4,256,1280,34.657411,two-pass zero-phase
+mne_explicit_coefficients,6,4,256,1280,34.144114,two-pass zero-phase
+mne_explicit_coefficients,7,4,256,1280,34.177971,two-pass zero-phase
+mne_explicit_coefficients,8,4,256,1280,34.431505,two-pass zero-phase
+mne_explicit_coefficients,9,4,256,1280,35.581364,two-pass zero-phase
+mne_explicit_coefficients,10,4,256,1280,35.781778,two-pass zero-phase
+mne_explicit_coefficients,11,4,256,1280,35.693927,two-pass zero-phase
+mne_explicit_coefficients,12,4,256,1280,34.714909,two-pass zero-phase
+mne_explicit_coefficients,13,4,256,1280,35.916134,two-pass zero-phase
+mne_explicit_coefficients,14,4,256,1280,36.463968,two-pass zero-phase
+mne_explicit_coefficients,15,4,256,1280,36.533237,two-pass zero-phase
+mne_explicit_coefficients,16,4,256,1280,35.054739,two-pass zero-phase
+mne_explicit_coefficients,17,4,256,1280,35.914189,two-pass zero-phase
+mne_explicit_coefficients,18,4,256,1280,35.625241,two-pass zero-phase
+mne_explicit_coefficients,19,4,256,1280,34.753824,two-pass zero-phase
+mne_explicit_coefficients,20,4,256,1280,34.946747,two-pass zero-phase
+mne_explicit_coefficients,21,4,256,1280,35.018061,two-pass zero-phase
+mne_explicit_coefficients,22,4,256,1280,37.951612,two-pass zero-phase
+mne_explicit_coefficients,23,4,256,1280,35.226453,two-pass zero-phase
+mne_explicit_coefficients,24,4,256,1280,35.090249,two-pass zero-phase
+mne_explicit_coefficients,25,4,256,1280,34.512937,two-pass zero-phase
+mne_explicit_coefficients,26,4,256,1280,34.493868,two-pass zero-phase
+mne_explicit_coefficients,27,4,256,1280,35.10922,two-pass zero-phase
+mne_explicit_coefficients,28,4,256,1280,34.139153,two-pass zero-phase
+mne_explicit_coefficients,29,4,256,1280,34.61655,two-pass zero-phase
+mne_explicit_coefficients,30,4,256,1280,36.734722,two-pass zero-phase
+mne_explicit_coefficients,31,4,256,1280,35.317127,two-pass zero-phase
+mne_explicit_coefficients,32,4,256,1280,34.954239,two-pass zero-phase
+mne_explicit_coefficients,33,4,256,1280,35.464811,two-pass zero-phase
+mne_explicit_coefficients,34,4,256,1280,35.017477,two-pass zero-phase
+mne_explicit_coefficients,35,4,256,1280,34.858021,two-pass zero-phase
+mne_explicit_coefficients,36,4,256,1280,34.265531,two-pass zero-phase
+mne_explicit_coefficients,37,4,256,1280,34.132148,two-pass zero-phase
+mne_explicit_coefficients,38,4,256,1280,34.779703,two-pass zero-phase
+mne_explicit_coefficients,39,4,256,1280,35.594692,two-pass zero-phase
+mne_explicit_coefficients,40,4,256,1280,34.533659,two-pass zero-phase
+mne_explicit_coefficients,41,4,256,1280,35.825072,two-pass zero-phase
+mne_explicit_coefficients,42,4,256,1280,36.22347,two-pass zero-phase
+mne_explicit_coefficients,43,4,256,1280,37.355717,two-pass zero-phase
+mne_explicit_coefficients,44,4,256,1280,37.510699,two-pass zero-phase
+mne_explicit_coefficients,45,4,256,1280,36.773541,two-pass zero-phase
+mne_explicit_coefficients,46,4,256,1280,36.701742,two-pass zero-phase
+mne_explicit_coefficients,47,4,256,1280,35.241338,two-pass zero-phase
+mne_explicit_coefficients,48,4,256,1280,34.681538,two-pass zero-phase
+mne_explicit_coefficients,49,4,256,1280,34.640093,two-pass zero-phase
+mne_explicit_coefficients,50,4,256,1280,34.432673,two-pass zero-phase
+mne_explicit_coefficients,51,4,256,1280,35.668048,two-pass zero-phase
+mne_explicit_coefficients,52,4,256,1280,35.050944,two-pass zero-phase
+mne_explicit_coefficients,53,4,256,1280,34.967276,two-pass zero-phase
+mne_explicit_coefficients,54,4,256,1280,34.791572,two-pass zero-phase
+mne_explicit_coefficients,55,4,256,1280,35.946682,two-pass zero-phase
+mne_explicit_coefficients,56,4,256,1280,34.593005,two-pass zero-phase
+mne_explicit_coefficients,57,4,256,1280,34.219125,two-pass zero-phase
+mne_explicit_coefficients,58,4,256,1280,36.343524,two-pass zero-phase
+mne_explicit_coefficients,59,4,256,1280,34.833115,two-pass zero-phase
+mne_explicit_coefficients,60,4,256,1280,34.71452,two-pass zero-phase
+mne_explicit_coefficients,61,4,256,1280,36.471362,two-pass zero-phase
+mne_explicit_coefficients,62,4,256,1280,37.091481,two-pass zero-phase
+mne_explicit_coefficients,63,4,256,1280,36.183582,two-pass zero-phase
+mne_explicit_coefficients,64,4,256,1280,35.017186,two-pass zero-phase
+mne_explicit_coefficients,65,4,256,1280,35.831104,two-pass zero-phase
+mne_explicit_coefficients,66,4,256,1280,35.311192,two-pass zero-phase
+mne_explicit_coefficients,67,4,256,1280,34.914934,two-pass zero-phase
+mne_explicit_coefficients,68,4,256,1280,35.03674,two-pass zero-phase
+mne_explicit_coefficients,69,4,256,1280,35.859609,two-pass zero-phase
+mne_explicit_coefficients,70,4,256,1280,34.704888,two-pass zero-phase
+mne_explicit_coefficients,71,4,256,1280,34.541637,two-pass zero-phase
+mne_explicit_coefficients,72,4,256,1280,34.513618,two-pass zero-phase
+mne_explicit_coefficients,73,4,256,1280,35.208941,two-pass zero-phase
+mne_explicit_coefficients,74,4,256,1280,34.684651,two-pass zero-phase
+mne_explicit_coefficients,75,4,256,1280,35.381338,two-pass zero-phase
+mne_explicit_coefficients,76,4,256,1280,34.896839,two-pass zero-phase
+mne_explicit_coefficients,77,4,256,1280,34.877478,two-pass zero-phase
+mne_explicit_coefficients,78,4,256,1280,34.835741,two-pass zero-phase
+mne_explicit_coefficients,79,4,256,1280,35.437765,two-pass zero-phase
+mne_explicit_coefficients,80,4,256,1280,35.28074,two-pass zero-phase
+mne_explicit_coefficients,81,4,256,1280,35.702974,two-pass zero-phase
+mne_explicit_coefficients,82,4,256,1280,34.982842,two-pass zero-phase
+mne_explicit_coefficients,83,4,256,1280,34.552728,two-pass zero-phase
+mne_explicit_coefficients,84,4,256,1280,35.098324,two-pass zero-phase
+mne_explicit_coefficients,85,4,256,1280,36.255478,two-pass zero-phase
+mne_explicit_coefficients,86,4,256,1280,35.609285,two-pass zero-phase
+mne_explicit_coefficients,87,4,256,1280,34.457288,two-pass zero-phase
+mne_explicit_coefficients,88,4,256,1280,36.500082,two-pass zero-phase
+mne_explicit_coefficients,89,4,256,1280,36.153201,two-pass zero-phase
+mne_explicit_coefficients,90,4,256,1280,35.606989,two-pass zero-phase
+mne_explicit_coefficients,91,4,256,1280,35.688259,two-pass zero-phase
+mne_explicit_coefficients,92,4,256,1280,36.787751,two-pass zero-phase
+mne_explicit_coefficients,93,4,256,1280,35.729973,two-pass zero-phase
+mne_explicit_coefficients,94,4,256,1280,34.503963,two-pass zero-phase
+mne_explicit_coefficients,95,4,256,1280,35.050568,two-pass zero-phase
+mne_explicit_coefficients,96,4,256,1280,35.396552,two-pass zero-phase
+mne_explicit_coefficients,97,4,256,1280,35.059599,two-pass zero-phase
+mne_explicit_coefficients,98,4,256,1280,36.568874,two-pass zero-phase
+mne_explicit_coefficients,99,4,256,1280,35.508445,two-pass zero-phase
+scipy_overlap_add_equivalent,0,4,256,1280,0.40782,two-pass zero-phase
+scipy_overlap_add_equivalent,1,4,256,1280,0.479863,two-pass zero-phase
+scipy_overlap_add_equivalent,2,4,256,1280,0.496548,two-pass zero-phase
+scipy_overlap_add_equivalent,3,4,256,1280,0.421855,two-pass zero-phase
+scipy_overlap_add_equivalent,4,4,256,1280,0.447571,two-pass zero-phase
+scipy_overlap_add_equivalent,5,4,256,1280,0.535318,two-pass zero-phase
+scipy_overlap_add_equivalent,6,4,256,1280,0.506756,two-pass zero-phase
+scipy_overlap_add_equivalent,7,4,256,1280,0.424309,two-pass zero-phase
+scipy_overlap_add_equivalent,8,4,256,1280,0.407427,two-pass zero-phase
+scipy_overlap_add_equivalent,9,4,256,1280,0.54317,two-pass zero-phase
+scipy_overlap_add_equivalent,10,4,256,1280,0.480745,two-pass zero-phase
+scipy_overlap_add_equivalent,11,4,256,1280,0.43383,two-pass zero-phase
+scipy_overlap_add_equivalent,12,4,256,1280,0.506952,two-pass zero-phase
+scipy_overlap_add_equivalent,13,4,256,1280,0.513528,two-pass zero-phase
+scipy_overlap_add_equivalent,14,4,256,1280,0.454343,two-pass zero-phase
+scipy_overlap_add_equivalent,15,4,256,1280,0.456895,two-pass zero-phase
+scipy_overlap_add_equivalent,16,4,256,1280,0.407231,two-pass zero-phase
+scipy_overlap_add_equivalent,17,4,256,1280,0.4354,two-pass zero-phase
+scipy_overlap_add_equivalent,18,4,256,1280,0.414101,two-pass zero-phase
+scipy_overlap_add_equivalent,19,4,256,1280,0.928415,two-pass zero-phase
+scipy_overlap_add_equivalent,20,4,256,1280,0.421463,two-pass zero-phase
+scipy_overlap_add_equivalent,21,4,256,1280,0.564862,two-pass zero-phase
+scipy_overlap_add_equivalent,22,4,256,1280,0.415671,two-pass zero-phase
+scipy_overlap_add_equivalent,23,4,256,1280,0.404483,two-pass zero-phase
+scipy_overlap_add_equivalent,24,4,256,1280,0.426075,two-pass zero-phase
+scipy_overlap_add_equivalent,25,4,256,1280,0.420678,two-pass zero-phase
+scipy_overlap_add_equivalent,26,4,256,1280,0.41096,two-pass zero-phase
+scipy_overlap_add_equivalent,27,4,256,1280,0.586651,two-pass zero-phase
+scipy_overlap_add_equivalent,28,4,256,1280,0.415475,two-pass zero-phase
+scipy_overlap_add_equivalent,29,4,256,1280,0.43167,two-pass zero-phase
+scipy_overlap_add_equivalent,30,4,256,1280,0.406053,two-pass zero-phase
+scipy_overlap_add_equivalent,31,4,256,1280,0.500769,two-pass zero-phase
+scipy_overlap_add_equivalent,32,4,256,1280,0.400262,two-pass zero-phase
+scipy_overlap_add_equivalent,33,4,256,1280,0.457092,two-pass zero-phase
+scipy_overlap_add_equivalent,34,4,256,1280,0.408506,two-pass zero-phase
+scipy_overlap_add_equivalent,35,4,256,1280,0.413315,two-pass zero-phase
+scipy_overlap_add_equivalent,36,4,256,1280,0.42794,two-pass zero-phase
+scipy_overlap_add_equivalent,37,4,256,1280,0.40674,two-pass zero-phase
+scipy_overlap_add_equivalent,38,4,256,1280,0.406249,two-pass zero-phase
+scipy_overlap_add_equivalent,39,4,256,1280,0.438638,two-pass zero-phase
+scipy_overlap_add_equivalent,40,4,256,1280,0.406347,two-pass zero-phase
+scipy_overlap_add_equivalent,41,4,256,1280,0.404973,two-pass zero-phase
+scipy_overlap_add_equivalent,42,4,256,1280,0.453361,two-pass zero-phase
+scipy_overlap_add_equivalent,43,4,256,1280,0.415377,two-pass zero-phase
+scipy_overlap_add_equivalent,44,4,256,1280,0.409389,two-pass zero-phase
+scipy_overlap_add_equivalent,45,4,256,1280,0.430688,two-pass zero-phase
+scipy_overlap_add_equivalent,46,4,256,1280,0.407427,two-pass zero-phase
+scipy_overlap_add_equivalent,47,4,256,1280,0.407721,two-pass zero-phase
+scipy_overlap_add_equivalent,48,4,256,1280,0.40988,two-pass zero-phase
+scipy_overlap_add_equivalent,49,4,256,1280,0.406838,two-pass zero-phase
+scipy_overlap_add_equivalent,50,4,256,1280,0.402912,two-pass zero-phase
+scipy_overlap_add_equivalent,51,4,256,1280,0.40723,two-pass zero-phase
+scipy_overlap_add_equivalent,52,4,256,1280,0.406543,two-pass zero-phase
+scipy_overlap_add_equivalent,53,4,256,1280,0.404776,two-pass zero-phase
+scipy_overlap_add_equivalent,54,4,256,1280,0.464158,two-pass zero-phase
+scipy_overlap_add_equivalent,55,4,256,1280,0.71523,two-pass zero-phase
+scipy_overlap_add_equivalent,56,4,256,1280,0.494879,two-pass zero-phase
+scipy_overlap_add_equivalent,57,4,256,1280,0.41626,two-pass zero-phase
+scipy_overlap_add_equivalent,58,4,256,1280,0.524718,two-pass zero-phase
+scipy_overlap_add_equivalent,59,4,256,1280,0.47201,two-pass zero-phase
+scipy_overlap_add_equivalent,60,4,256,1280,0.452478,two-pass zero-phase
+scipy_overlap_add_equivalent,61,4,256,1280,0.41469,two-pass zero-phase
+scipy_overlap_add_equivalent,62,4,256,1280,0.409979,two-pass zero-phase
+scipy_overlap_add_equivalent,63,4,256,1280,0.439718,two-pass zero-phase
+scipy_overlap_add_equivalent,64,4,256,1280,0.574185,two-pass zero-phase
+scipy_overlap_add_equivalent,65,4,256,1280,0.417928,two-pass zero-phase
+scipy_overlap_add_equivalent,66,4,256,1280,0.413217,two-pass zero-phase
+scipy_overlap_add_equivalent,67,4,256,1280,0.414591,two-pass zero-phase
+scipy_overlap_add_equivalent,68,4,256,1280,0.434222,two-pass zero-phase
+scipy_overlap_add_equivalent,69,4,256,1280,0.408408,two-pass zero-phase
+scipy_overlap_add_equivalent,70,4,256,1280,0.403893,two-pass zero-phase
+scipy_overlap_add_equivalent,71,4,256,1280,0.410469,two-pass zero-phase
+scipy_overlap_add_equivalent,72,4,256,1280,0.427744,two-pass zero-phase
+scipy_overlap_add_equivalent,73,4,256,1280,0.410763,two-pass zero-phase
+scipy_overlap_add_equivalent,74,4,256,1280,0.4088,two-pass zero-phase
+scipy_overlap_add_equivalent,75,4,256,1280,0.406838,two-pass zero-phase
+scipy_overlap_add_equivalent,76,4,256,1280,0.589203,two-pass zero-phase
+scipy_overlap_add_equivalent,77,4,256,1280,0.475936,two-pass zero-phase
+scipy_overlap_add_equivalent,78,4,256,1280,0.419205,two-pass zero-phase
+scipy_overlap_add_equivalent,79,4,256,1280,0.451595,two-pass zero-phase
+scipy_overlap_add_equivalent,80,4,256,1280,0.54847,two-pass zero-phase
+scipy_overlap_add_equivalent,81,4,256,1280,0.580369,two-pass zero-phase
+scipy_overlap_add_equivalent,82,4,256,1280,0.424112,two-pass zero-phase
+scipy_overlap_add_equivalent,83,4,256,1280,0.408114,two-pass zero-phase
+scipy_overlap_add_equivalent,84,4,256,1280,0.407132,two-pass zero-phase
+scipy_overlap_add_equivalent,85,4,256,1280,0.466023,two-pass zero-phase
+scipy_overlap_add_equivalent,86,4,256,1280,0.437068,two-pass zero-phase
+scipy_overlap_add_equivalent,87,4,256,1280,0.41999,two-pass zero-phase
+scipy_overlap_add_equivalent,88,4,256,1280,0.403009,two-pass zero-phase
+scipy_overlap_add_equivalent,89,4,256,1280,0.402813,two-pass zero-phase
+scipy_overlap_add_equivalent,90,4,256,1280,0.432456,two-pass zero-phase
+scipy_overlap_add_equivalent,91,4,256,1280,0.504793,two-pass zero-phase
+scipy_overlap_add_equivalent,92,4,256,1280,0.486144,two-pass zero-phase
+scipy_overlap_add_equivalent,93,4,256,1280,0.438541,two-pass zero-phase
+scipy_overlap_add_equivalent,94,4,256,1280,0.515982,two-pass zero-phase
+scipy_overlap_add_equivalent,95,4,256,1280,0.41312,two-pass zero-phase
+scipy_overlap_add_equivalent,96,4,256,1280,0.558678,two-pass zero-phase
+scipy_overlap_add_equivalent,97,4,256,1280,0.47044,two-pass zero-phase
+scipy_overlap_add_equivalent,98,4,256,1280,0.437854,two-pass zero-phase
+scipy_overlap_add_equivalent,99,4,256,1280,0.457386,two-pass zero-phase
+stateful_causal_single_pass,0,4,256,1280,0.385932,"causal, one-pass magnitude"
+stateful_causal_single_pass,1,4,256,1280,0.385441,"causal, one-pass magnitude"
+stateful_causal_single_pass,2,4,256,1280,0.391134,"causal, one-pass magnitude"
+stateful_causal_single_pass,3,4,256,1280,0.400065,"causal, one-pass magnitude"
+stateful_causal_single_pass,4,4,256,1280,0.386717,"causal, one-pass magnitude"
+stateful_causal_single_pass,5,4,256,1280,0.381417,"causal, one-pass magnitude"
+stateful_causal_single_pass,6,4,256,1280,0.384852,"causal, one-pass magnitude"
+stateful_causal_single_pass,7,4,256,1280,0.388582,"causal, one-pass magnitude"
+stateful_causal_single_pass,8,4,256,1280,0.385735,"causal, one-pass magnitude"
+stateful_causal_single_pass,9,4,256,1280,0.383379,"causal, one-pass magnitude"
+stateful_causal_single_pass,10,4,256,1280,0.384557,"causal, one-pass magnitude"
+stateful_causal_single_pass,11,4,256,1280,0.408801,"causal, one-pass magnitude"
+stateful_causal_single_pass,12,4,256,1280,0.394274,"causal, one-pass magnitude"
+stateful_causal_single_pass,13,4,256,1280,0.417537,"causal, one-pass magnitude"
+stateful_causal_single_pass,14,4,256,1280,0.383772,"causal, one-pass magnitude"
+stateful_causal_single_pass,15,4,256,1280,0.385735,"causal, one-pass magnitude"
+stateful_causal_single_pass,16,4,256,1280,0.601963,"causal, one-pass magnitude"
+stateful_causal_single_pass,17,4,256,1280,0.405464,"causal, one-pass magnitude"
+stateful_causal_single_pass,18,4,256,1280,0.408899,"causal, one-pass magnitude"
+stateful_causal_single_pass,19,4,256,1280,0.384361,"causal, one-pass magnitude"
+stateful_causal_single_pass,20,4,256,1280,0.37965,"causal, one-pass magnitude"
+stateful_causal_single_pass,21,4,256,1280,0.384066,"causal, one-pass magnitude"
+stateful_causal_single_pass,22,4,256,1280,0.820841,"causal, one-pass magnitude"
+stateful_causal_single_pass,23,4,256,1280,0.439522,"causal, one-pass magnitude"
+stateful_causal_single_pass,24,4,256,1280,0.410175,"causal, one-pass magnitude"
+stateful_causal_single_pass,25,4,256,1280,0.415377,"causal, one-pass magnitude"
+stateful_causal_single_pass,26,4,256,1280,0.435007,"causal, one-pass magnitude"
+stateful_causal_single_pass,27,4,256,1280,0.408114,"causal, one-pass magnitude"
+stateful_causal_single_pass,28,4,256,1280,0.392017,"causal, one-pass magnitude"
+stateful_causal_single_pass,29,4,256,1280,0.378963,"causal, one-pass magnitude"
+stateful_causal_single_pass,30,4,256,1280,0.38652,"causal, one-pass magnitude"
+stateful_causal_single_pass,31,4,256,1280,0.415083,"causal, one-pass magnitude"
+stateful_causal_single_pass,32,4,256,1280,0.392311,"causal, one-pass magnitude"
+stateful_causal_single_pass,33,4,256,1280,0.385735,"causal, one-pass magnitude"
+stateful_causal_single_pass,34,4,256,1280,0.38122,"causal, one-pass magnitude"
+stateful_causal_single_pass,35,4,256,1280,0.398495,"causal, one-pass magnitude"
+stateful_causal_single_pass,36,4,256,1280,0.384558,"causal, one-pass magnitude"
+stateful_causal_single_pass,37,4,256,1280,0.425781,"causal, one-pass magnitude"
+stateful_causal_single_pass,38,4,256,1280,0.385637,"causal, one-pass magnitude"
+stateful_causal_single_pass,39,4,256,1280,0.422444,"causal, one-pass magnitude"
+stateful_causal_single_pass,40,4,256,1280,0.393293,"causal, one-pass magnitude"
+stateful_causal_single_pass,41,4,256,1280,0.446098,"causal, one-pass magnitude"
+stateful_causal_single_pass,42,4,256,1280,0.390251,"causal, one-pass magnitude"
+stateful_causal_single_pass,43,4,256,1280,0.385931,"causal, one-pass magnitude"
+stateful_causal_single_pass,44,4,256,1280,0.383969,"causal, one-pass magnitude"
+stateful_causal_single_pass,45,4,256,1280,0.382201,"causal, one-pass magnitude"
+stateful_causal_single_pass,46,4,256,1280,0.383674,"causal, one-pass magnitude"
+stateful_causal_single_pass,47,4,256,1280,0.384067,"causal, one-pass magnitude"
+stateful_causal_single_pass,48,4,256,1280,0.419107,"causal, one-pass magnitude"
+stateful_causal_single_pass,49,4,256,1280,0.383968,"causal, one-pass magnitude"
+stateful_causal_single_pass,50,4,256,1280,0.382202,"causal, one-pass magnitude"
+stateful_causal_single_pass,51,4,256,1280,0.414298,"causal, one-pass magnitude"
+stateful_causal_single_pass,52,4,256,1280,0.393587,"causal, one-pass magnitude"
+stateful_causal_single_pass,53,4,256,1280,0.390545,"causal, one-pass magnitude"
+stateful_causal_single_pass,54,4,256,1280,0.387993,"causal, one-pass magnitude"
+stateful_causal_single_pass,55,4,256,1280,0.385343,"causal, one-pass magnitude"
+stateful_causal_single_pass,56,4,256,1280,0.391918,"causal, one-pass magnitude"
+stateful_causal_single_pass,57,4,256,1280,0.390251,"causal, one-pass magnitude"
+stateful_causal_single_pass,58,4,256,1280,0.384557,"causal, one-pass magnitude"
+stateful_causal_single_pass,59,4,256,1280,0.387698,"causal, one-pass magnitude"
+stateful_causal_single_pass,60,4,256,1280,0.396041,"causal, one-pass magnitude"
+stateful_causal_single_pass,61,4,256,1280,0.456502,"causal, one-pass magnitude"
+stateful_causal_single_pass,62,4,256,1280,0.397709,"causal, one-pass magnitude"
+stateful_causal_single_pass,63,4,256,1280,0.386423,"causal, one-pass magnitude"
+stateful_causal_single_pass,64,4,256,1280,0.480844,"causal, one-pass magnitude"
+stateful_causal_single_pass,65,4,256,1280,0.399378,"causal, one-pass magnitude"
+stateful_causal_single_pass,66,4,256,1280,0.430002,"causal, one-pass magnitude"
+stateful_causal_single_pass,67,4,256,1280,0.385539,"causal, one-pass magnitude"
+stateful_causal_single_pass,68,4,256,1280,0.387306,"causal, one-pass magnitude"
+stateful_causal_single_pass,69,4,256,1280,0.383379,"causal, one-pass magnitude"
+stateful_causal_single_pass,70,4,256,1280,0.385932,"causal, one-pass magnitude"
+stateful_causal_single_pass,71,4,256,1280,0.43805,"causal, one-pass magnitude"
+stateful_causal_single_pass,72,4,256,1280,0.389858,"causal, one-pass magnitude"
+stateful_causal_single_pass,73,4,256,1280,0.390152,"causal, one-pass magnitude"
+stateful_causal_single_pass,74,4,256,1280,0.387207,"causal, one-pass magnitude"
+stateful_causal_single_pass,75,4,256,1280,0.415573,"causal, one-pass magnitude"
+stateful_causal_single_pass,76,4,256,1280,0.419303,"causal, one-pass magnitude"
+stateful_causal_single_pass,77,4,256,1280,0.389171,"causal, one-pass magnitude"
+stateful_causal_single_pass,78,4,256,1280,0.385539,"causal, one-pass magnitude"
+stateful_causal_single_pass,79,4,256,1280,0.381514,"causal, one-pass magnitude"
+stateful_causal_single_pass,80,4,256,1280,0.419106,"causal, one-pass magnitude"
+stateful_causal_single_pass,81,4,256,1280,0.411648,"causal, one-pass magnitude"
+stateful_causal_single_pass,82,4,256,1280,0.390544,"causal, one-pass magnitude"
+stateful_causal_single_pass,83,4,256,1280,0.384361,"causal, one-pass magnitude"
+stateful_causal_single_pass,84,4,256,1280,0.390642,"causal, one-pass magnitude"
+stateful_causal_single_pass,85,4,256,1280,0.388287,"causal, one-pass magnitude"
+stateful_causal_single_pass,86,4,256,1280,0.39928,"causal, one-pass magnitude"
+stateful_causal_single_pass,87,4,256,1280,0.435498,"causal, one-pass magnitude"
+stateful_causal_single_pass,88,4,256,1280,0.387306,"causal, one-pass magnitude"
+stateful_causal_single_pass,89,4,256,1280,0.383183,"causal, one-pass magnitude"
+stateful_causal_single_pass,90,4,256,1280,0.404188,"causal, one-pass magnitude"
+stateful_causal_single_pass,91,4,256,1280,0.413806,"causal, one-pass magnitude"
+stateful_causal_single_pass,92,4,256,1280,0.41734,"causal, one-pass magnitude"
+stateful_causal_single_pass,93,4,256,1280,0.391329,"causal, one-pass magnitude"
+stateful_causal_single_pass,94,4,256,1280,0.388189,"causal, one-pass magnitude"
+stateful_causal_single_pass,95,4,256,1280,0.385637,"causal, one-pass magnitude"
+stateful_causal_single_pass,96,4,256,1280,0.38868,"causal, one-pass magnitude"
+stateful_causal_single_pass,97,4,256,1280,0.381318,"causal, one-pass magnitude"
+stateful_causal_single_pass,98,4,256,1280,0.386324,"causal, one-pass magnitude"
+stateful_causal_single_pass,99,4,256,1280,0.401046,"causal, one-pass magnitude"

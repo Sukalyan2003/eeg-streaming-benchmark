@@ -1,15 +1,17 @@
 """
-Adaptive safe-window scheduler for windowed EDF/EEG filtering.
+Legacy call-validity scheduler for windowed EDF/EEG filtering.
 
-The paper's core guardrail is that a display chunk plus its real-sample context must be long
+The original implementation guardrail is that a display chunk plus its real-sample context must be long
 enough for zero-phase filtering. SciPy's ``filtfilt`` uses a default padding length of
 ``3 * len(taps)`` samples and requires the input length to be strictly greater than that
 padding length. This module turns that implementation fact into a small runtime contract:
 
-  - identify whether a configured chunk/overlap is zero-phase safe;
+  - identify whether a configured chunk/overlap is valid for the configured zero-phase call;
   - compute the minimum overlap that keeps the filter out of the causal fallback regime;
   - expose the fallback group-delay that would affect event timing if the guard is ignored.
 
+This is a call-validity guard only; it does not guarantee center-signal fidelity.
+Revision experiments measure an error tolerance separately.
 It is intentionally independent of any product code. The benchmark scripts import it, and it
 can also be run directly:
 
@@ -82,7 +84,7 @@ class SafeWindowPlan:
 
 def plan_window(fs: float, chunk_s: float, requested_overlap_s: float,
                 order: int = 200) -> SafeWindowPlan:
-    """Return the smallest overlap that keeps interior windows zero-phase safe.
+    """Return the smallest overlap that keeps interior windows valid for the configured zero-phase call.
 
     The interior-window span is ``chunk + 2 * overlap``. The first and last windows of a record
     may have only one-sided real context unless the caller prefetches outside the displayed

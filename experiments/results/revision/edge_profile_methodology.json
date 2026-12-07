@@ -1,0 +1,9 @@
+{
+  "retained_s": 4,
+  "available_real_context_s": 12,
+  "reflection_s": 4,
+  "reflection_location": "outside actual record edge only; identical real interior context in both policies",
+  "reference_s": 60,
+  "reference_short_records": "all available samples",
+  "distance_bin_s": 0.25
+}

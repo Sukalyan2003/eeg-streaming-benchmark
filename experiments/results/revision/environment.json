@@ -1,0 +1,12 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.4.1",
+  "scipy": "1.17.0",
+  "mne": "1.11.0",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

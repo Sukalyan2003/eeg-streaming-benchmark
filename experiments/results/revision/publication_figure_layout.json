@@ -1,0 +1,10 @@
+{
+  "column_width_inches": 3.14,
+  "full_width_inches": 6.5,
+  "minimum_font_points": 7.5,
+  "label_font_points": 8,
+  "format": "vector PDF with embedded TrueType fonts; 300 dpi poster PNG",
+  "source": "saved CSV measurements only; no DSP or timing rerun",
+  "context_log_axis": "exact zeros masked, not assigned a numerical floor",
+  "edge_display_floor_uv": 1e-10
+}
